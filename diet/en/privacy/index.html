@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy | Pashakaro</title>
+    <meta name="description" content="How Pashakaro processes meal conversations, photos, usual portions, nutrition summaries and purchases, and how to delete your data." />
+    <link rel="icon" href="../../app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <article class="card document">
+        <a class="back-link" href="../">Pashakaro</a>
+        <h1>Privacy policy</h1>
+        <p class="updated">Last updated on 21 November 2026</p>
+        <p>Pashakaro uses a data ID generated on your device to associate your meal records with you. You do not need an account. Please leave contact details and information unrelated to meals out of free-text entries.</p>
+        <h2>Meal conversations, recipes and portions</h2>
+        <p>After you consent in the app, sending a meal or a follow-up sends your text, optional comments, meal time and any attached photo to our backend. To recognise the meal, we use Anthropic models on Amazon Bedrock. Depending on the request, the model also receives the meal’s earlier conversation, relevant recipe names, ingredients and quantities, and previously recorded usual portions. The food database supplies the nutrition values.</p>
+        <p>Our backend stores meal records under your data ID, including messages and replies, confirmed ingredients and amounts, nutrition estimates, corrections and usage counts. It also stores usual portions that you explicitly specify for future meals. A one-off portion change applies to the current meal. Confirmed recipes are remembered on the device and relevant recipes may be sent with future entries.</p>
+        <h2>Photos and the photo library</h2>
+        <p>Photo candidate detection and duplicate checks use PhotoKit, photo metadata and Vision on your device. Only photos you choose to analyse are sent. The backend processes the image but does not store the original or its encoded contents. A small thumbnail may be kept on your device for meal history.</p>
+        <h2>Profile, advice and Health data</h2>
+        <p>The app stores your profile and settings on the device, including your goal, sex, age, height, weight, target weight and date, activity level, calorie target and notification preferences. Daily AI advice uses relevant profile information, your calorie target and the day’s meal totals. When you request a period review, the model receives the selected dates, days logged, calorie target, calorie and macro summaries and excerpts from optional comments. Advice and period reviews may be cached on the device. The app backend does not retain the generated advice or full profile.</p>
+        <p>With your permission, the app reads steps and active energy from HealthKit for display on the device. It does not send these readings to our backend or the AI model, or write data to HealthKit.</p>
+        <h2>Service providers and use</h2>
+        <p>Amazon Web Services provides the API, computation, storage and AI inference. Apple processes App Store payments. RevenueCat processes the app user identifier, purchase history and subscription status to enable Premium access, restoration and subscription management. Usage counts help enforce feature limits. The app also uses operational information to investigate errors and improve reliability.</p>
+        <p>We do not sell user information or use it for advertising tracking. Information is shared with the service providers for the functions described above or disclosed when required by law.</p>
+        <h2>Deleting data and changing permissions</h2>
+        <p>Deleting a meal removes its server record and related corrections. Usual portions can still be used for other meals. To remove all records for your current data ID, use the delete-all option under More. This removes server-side meal conversations, corrections, usual portions and usage counts and clears local history, recipes, profile, advice, cached analyses and photo candidates. The app generates a new data ID.</p>
+        <p>If you uninstall and lose your data ID, the app cannot automatically identify your old server records. Before uninstalling, copy your ID if you may need to request deletion by email. You can change Photos, Health and notification permissions in iOS Settings and turn off background photo candidate checks in the app.</p>
+        <h2>Contact and changes</h2>
+        <p>For privacy or deletion requests, email <a href="mailto:sato.hikaru.dev+dietapp@gmail.com">sato.hikaru.dev+dietapp@gmail.com</a>. Include your data ID if available. Material policy changes will be announced in the app or on this page.</p>
+        <p><a href="../../privacy/" lang="ja" hreflang="ja">日本語のプライバシーポリシー</a></p>
+      </article>
+    </main>
+  </body>
+</html>
