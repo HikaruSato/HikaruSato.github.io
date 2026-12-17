@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+    <title>栄養成分表示を食べた量に換算｜パシャカロ</title>
+    <meta name="description" content="パッケージや商品ページの栄養成分表示を貼り付け、100g・100mL・1袋あたりの数値から食べた分のカロリー、たんぱく質、脂質、炭水化物、食塩相当量を計算できます。" />
+    <link rel="canonical" href="https://hikarusato.github.io/diet/nutrition-label/" />
+    <link rel="icon" href="../app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./calculator.css" />
+    <script type="module" src="./calculator.mjs"></script>
+  </head>
+  <body>
+    <main class="container calculator-page">
+      <header class="calculator-header">
+        <a class="calculator-brand" href="../">
+          <img src="../app-icon.svg" width="38" height="38" alt="" />
+          パシャカロ
+        </a>
+        <h1>栄養成分表示を<br class="phone-break" />食べた量に換算</h1>
+        <p class="lead">商品の「100gあたり」「100mLあたり」「1袋あたり」から、食べた分のカロリーと栄養成分を計算できます。</p>
+      </header>
+
+      <noscript><p class="card">換算にはJavaScriptが必要です。下の計算例も参照できます。</p></noscript>
+      <div class="calculator-layout">
+        <form id="calculator-form" class="card calculator-form" novalidate>
+          <h2>商品に書かれた値</h2>
+          <details class="label-import">
+            <summary>栄養成分表示を貼り付ける</summary>
+            <label for="label-source">商品ページなどの栄養成分表示</label>
+            <textarea id="label-source" rows="4" maxlength="2400" autocomplete="off" spellcheck="false" placeholder="100gあたり&#10;熱量 200kcal、たんぱく質 10g&#10;脂質 5g、炭水化物 28g、食塩相当量 1.2g"></textarea>
+            <button id="read-label" type="button" class="secondary-button">表示から読み取る</button>
+          </details>
+          <p id="paste-status" class="calculator-status" role="status" hidden></p>
+
+          <div class="field-grid amount-fields">
+            <label for="unit" class="full-field">表示と食べた量の単位
+              <select id="unit">
+                <option value="g">g（グラム）</option>
+                <option value="ml">mL（ミリリットル）</option>
+                <option value="serving">表示単位（袋・食・個など）</option>
+              </select>
+            </label>
+            <label for="basis">表示の基準量 <span data-unit>g</span>
+              <input id="basis" inputmode="decimal" value="100" maxlength="24" autocomplete="off" required aria-describedby="basis-help" />
+            </label>
+            <label for="consumed">食べた量 <span data-unit>g</span>
+              <input id="consumed" inputmode="decimal" placeholder="例 40" maxlength="24" autocomplete="off" required />
+            </label>
+          </div>
+          <p class="field-help" id="basis-help">100gあたりの表示なら、基準量は100です。</p>
+
+          <div class="field-grid nutrient-fields">
+            <label for="energy">熱量 <span>kcal</span>
+              <input id="energy" inputmode="decimal" maxlength="24" autocomplete="off" />
+            </label>
+            <label for="protein">たんぱく質 <span>g</span>
+              <input id="protein" inputmode="decimal" maxlength="24" autocomplete="off" />
+            </label>
+            <label for="fat">脂質 <span>g</span>
+              <input id="fat" inputmode="decimal" maxlength="24" autocomplete="off" />
+            </label>
+            <label for="carbs">炭水化物 <span>g</span>
+              <input id="carbs" inputmode="decimal" maxlength="24" autocomplete="off" />
+            </label>
+            <label for="salt">食塩相当量 <span>g</span>
+              <input id="salt" inputmode="decimal" maxlength="24" autocomplete="off" />
+            </label>
+          </div>
+          <p class="field-help">分かる項目だけ入力してください。</p>
+          <div class="calculator-actions">
+            <button class="primary-button" type="submit">食べた分に換算</button>
+            <button class="plain-button" type="reset">クリア</button>
+          </div>
+          <p id="form-error" class="calculator-status is-error" role="alert" hidden></p>
+        </form>
+
+        <section id="results" class="result-panel" aria-labelledby="result-title" tabindex="-1">
+          <h2 id="result-title">食べた分の栄養成分</h2>
+          <p id="result-context" class="result-context">表示の値と食べた量を入力してください。</p>
+          <p class="total-energy"><output id="energy-result">—</output> <span>kcal</span></p>
+          <dl class="nutrient-results">
+            <div><dt>たんぱく質</dt><dd><output id="protein-result">—</output> g</dd></div>
+            <div><dt>脂質</dt><dd><output id="fat-result">—</output> g</dd></div>
+            <div><dt>炭水化物</dt><dd><output id="carbs-result">—</output> g</dd></div>
+            <div><dt>食塩相当量</dt><dd><output id="salt-result">—</output> g</dd></div>
+          </dl>
+          <button id="copy-result" class="secondary-button" type="button" hidden>結果をコピー</button>
+          <p id="copy-status" class="calculator-status" role="status" hidden></p>
+          <p class="privacy-note">入力はこのページ内で計算します。</p>
+        </section>
+      </div>
+
+      <section class="card calculator-promotion">
+        <div>
+          <h2>食べた量を、毎日の記録に</h2>
+          <p>パシャカロの「栄養表示から入力」では、商品の基準量（g）と栄養値を登録できます。次回は履歴から選んで、食べた量に合わせて記録できます。</p>
+        </div>
+        <a class="primary-button" href="https://apps.apple.com/jp/app/apple-store/id6770211217?pt=2096450&amp;ct=jp_nutrition_label_tool&amp;mt=8">App Storeで見る</a>
+      </section>
+
+      <section class="card calculator-reference">
+        <h2>100gあたりの表示から計算する例</h2>
+        <p>100gあたり200kcalの商品を40g食べると、<strong>200 × 40 ÷ 100 = 80kcal</strong>です。たんぱく質が100gあたり10gなら、食べた分は4gです。</p>
+        <p>1袋あたりの表示を使って半分食べた場合は、単位を「表示単位」にして、基準量に1、食べた量に0.5を入力します。<a href="https://www.caa.go.jp/policies/policy/food_labeling/nutrient_declearation/consumers/">消費者庁の栄養成分表示の案内</a></p>
+      </section>
+    </main>
+  </body>
+</html>

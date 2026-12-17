@@ -3,47 +3,150 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>パシャカロ</title>
-    <meta name="description" content="パシャカロのサポートページです。プライバシーポリシー、利用規約、カロリー推定に関する注意、お問い合わせ先を掲載しています。" />
+    <title>パシャカロ｜写真・文章・手入力で食事を記録</title>
+    <meta name="description" content="パシャカロはiPhoneの食事記録アプリです。いつもの朝食は前回の記録を呼び出して、食べた量に合わせて保存。写真や文章、手入力でカロリーとPFCの目安を確認できます。" />
+    <link rel="canonical" href="https://hikarusato.github.io/diet/" />
+    <link rel="alternate" hreflang="ja" href="https://hikarusato.github.io/diet/" />
+    <link rel="alternate" hreflang="en" href="https://hikarusato.github.io/diet/en/" />
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./home.css" />
+    <script defer src="./breakfast.js"></script>
   </head>
-  <body>
-    <main class="container">
-      <section class="hero">
-        <div class="hero-brand">
-          <img class="app-icon" src="./app-icon.svg" width="104" height="104" alt="パシャカロのアプリアイコン" />
-          <div class="hero-copy">
-            <p class="eyebrow">写真と会話で、いつもの食事を記録</p>
-            <h1>パシャカロ</h1>
-            <p class="lead">
-              「お昼はいつものカレー。今日はご飯を半分にした。」写真や文章から食事を記録し、カロリーとPFCの目安を確認できます。具材を思い出したら後から追記できます。
-            </p>
+  <body id="top" class="home">
+    <header class="wrap">
+      <a class="brand" href="./"><img src="./app-icon.svg" width="48" height="48" alt="" />パシャカロ</a>
+      <nav aria-label="メインメニュー">
+        <a href="#guide">使い方</a>
+        <a href="./nutrition-label/">栄養計算ツール</a>
+        <a href="#faq">よくある質問</a>
+        <a href="./support/">サポート</a>
+        <a class="language" href="./en/" lang="en" hreflang="en">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          English
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro wrap">
+        <div>
+          <p class="kicker">iPhoneの食事記録アプリ</p>
+          <h1>いつもの食事を、<br /><span>前回の記録から</span>。</h1>
+          <p class="summary">パシャカロは写真・文章・手入力で食事を記録できます。いつもの朝食は、量を変えるだけでカロリーと栄養の目安がわかります。</p>
+          <div class="actions">
+            <a class="store" href="https://apps.apple.com/jp/app/apple-store/id6770211217?pt=2096450&amp;ct=jp_home_repeat_meal&amp;mt=8">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+                <path d="M17.1 1c.1 1.4-.5 2.8-1.3 3.7-.9 1-2.2 1.8-3.6 1.7-.2-1.4.5-2.8 1.3-3.7C14.4 1.8 15.9 1.1 17.1 1ZM21 8.7c-2 1.2-2.7 2.8-2.7 4.5 0 2.4 1.5 4 3.3 4.8-.4 1.2-1 2.4-1.9 3.6-1 1.3-1.9 2.3-3.4 2.3-1.4 0-2-.9-4-.9-1.9 0-2.6.9-4 .9s-2.5-1.3-3.4-2.6C2.1 17.2 1 11.6 3.8 8.5c1.1-1.3 2.7-2 4.4-2 1.6 0 3.1 1 4.1 1 1 0 2.8-1.2 4.8-1.1 1.6.1 3 .8 3.9 2.3Z"/>
+              </svg>
+              App Storeで見る
+            </a>
+            <a class="jump" href="#guide">使い方を見る <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="fine">無料でダウンロード・アプリ内課金あり</p>
+        </div>
+        <div class="preview">
+          <svg viewBox="0 0 560 580" aria-hidden="true">
+            <path fill="#deefd9" d="M45 211C89 64 295 41 411 94s200 261 87 377C368 605 75 528 37 378Q14 307 45 211Z"/>
+            <path d="M131 92l-17-24m51 13-3-34m-57 66L76 99M446 435l33 12m-47 12 21 29" fill="none" stroke="#399664" stroke-width="7" stroke-linecap="round"/>
+            <path fill="#f4b838" d="M463 114q0 21 19 23-17 2-20 24-3-20-18-23 16-4 19-24M81 323q1 18 16 19-15 3-16 20-3-16-16-19 14-3 16-20"/>
+          </svg>
+          <div class="phone">
+            <img src="./images/meal-log.png" width="610" height="1320" alt="食事記録の画面。「前回の食事を使う」に焼き鮭、味噌汁、白米が並んでいます。" fetchpriority="high" />
+          </div>
+          <span class="dish rice"></span><span class="dish salmon"></span><span class="dish soup"></span>
+        </div>
+      </section>
+
+      <section id="guide">
+        <div class="wrap walkthrough">
+          <div>
+            <h2>いつもの朝食を記録する</h2>
+            <ol>
+              <li>
+                <h3>最初の朝食を保存</h3>
+                <p>写真を撮るか、「朝はご飯と焼き鮭、味噌汁」と入力します。「手入力・最近の食事」から食品と量を選んでも記録できます。</p>
+              </li>
+              <li>
+                <h3>次は「前回の食事を使う」をタップ</h3>
+                <p>ホームから前回の品目と量を呼び出せます。別の日の朝食なら、履歴で「この食事をもう一度記録」を選びます。</p>
+              </li>
+              <li>
+                <h3>今日の量に合わせて保存</h3>
+                <p>ご飯が少なめなら、150gから120gに変えて保存します。前回の記録はそのまま残ります。</p>
+              </li>
+            </ol>
+          </div>
+          <div class="example">
+            <h3>今日の朝食の例</h3>
+            <ul>
+              <li><span class="dish salmon"></span>焼き鮭<span>80 g</span></li>
+              <li><span class="dish soup"></span>味噌汁<span>160 g</span></li>
+              <li><span class="dish rice"></span>白米<span id="weight">120 g</span></li>
+            </ul>
+            <fieldset hidden>
+              <legend>ご飯の量を変えてみる</legend>
+              <label><input type="radio" name="rice" value="100" />100 g</label>
+              <label><input type="radio" name="rice" value="120" checked />120 g</label>
+              <label><input type="radio" name="rice" value="150" />150 g</label>
+            </fieldset>
+            <p class="total">合計の目安 <output>379 kcal</output></p>
           </div>
         </div>
       </section>
 
-      <section class="card">
-        <h2>「いつもの量」で食事を記録</h2>
-        <p>「ご飯はいつも120g」と伝えておくと、「今日は半分」と言った食事は60gに。次の食事で「いつものご飯」と言えば、また120gで記録します。</p>
-        <p>「推移の詳細」では週・月・好きな期間のカロリーと、たんぱく質・脂質・炭水化物の変化を確認できます。記録のある期間を選んで、AIに振り返りを頼めます。</p>
+      <aside class="tool wrap">
+        <span class="dish toast"></span>
+        <div>
+          <h2>栄養成分表示を食べた量に換算</h2>
+          <p>100gあたりの表示や1袋分の数値から、食べた分の栄養をブラウザで計算できます。</p>
+        </div>
+        <a href="./nutrition-label/">換算ツールを開く <span aria-hidden="true">→</span></a>
+      </aside>
+
+      <section id="faq" class="wrap">
+        <h2>よくある質問</h2>
+        <details>
+          <summary>写真を撮り忘れたら？</summary>
+          <p>「昨日のお昼におにぎりを2個食べた」のように、文章だけで記録できます。あとからその食事に具材や量を追記すると、カロリーと栄養の目安も更新されます。</p>
+        </details>
+        <details>
+          <summary>いつもの量を覚えてもらえますか？</summary>
+          <p>AIに「ご飯はいつも120g」と伝えておくと、「今日は半分」ならその食事だけ60gになります。次に「いつものご飯」と伝えれば、また120gで記録できます。</p>
+        </details>
+        <details>
+          <summary>AIを使わずに記録できますか？</summary>
+          <p>はい。初回に「手入力で始める」を選ぶと、食事をiPhone内に保存できます。AIの利用に同意したあとも、「その他」の「データ管理」から「AI利用の同意を取り消す」を選べます。</p>
+        </details>
+        <details>
+          <summary>食品一覧にない商品を記録するには？</summary>
+          <p>手入力の「食品一覧」で「栄養表示から入力」を選びます。商品の名前、基準量（g）、熱量、たんぱく質、脂質、炭水化物を入力し、食べた量に合わせて保存します。次回は履歴から選べます。</p>
+        </details>
+        <details>
+          <summary>カロリーや栄養の変化はどこで見られますか？</summary>
+          <p>「推移の詳細」で週・月・好きな期間を選ぶと、カロリーとPFC（たんぱく質・脂質・炭水化物）の推移がグラフでわかります。食事を記録した期間は、AIに振り返りを頼むこともできます。</p>
+        </details>
+        <details>
+          <summary>無料で何食まで記録できますか？</summary>
+          <p>写真や文章を使ったAI食事登録は、合わせて1日10食、月90食まで無料です。手入力や前回の食事の再利用は、この回数に含まれません。</p>
+        </details>
       </section>
-      <section class="card">
-        <h2>サポート</h2>
-        <nav class="link-list" aria-label="サポートページ">
-          <a href="https://apps.apple.com/jp/app/id6770211217" target="_blank" rel="noopener noreferrer">App Store</a>
-          <a href="./en/" lang="en" hreflang="en">English</a>
-          <a href="./support/">サポート・お問い合わせ</a>
+    </main>
+
+    <footer id="support">
+      <div class="wrap">
+        <h2>サポート・お問い合わせ</h2>
+        <p>ご質問やデータ削除のご依頼は、<a href="./support/">サポートページ</a>またはメールでご連絡ください。削除のご依頼には、わかる範囲でアプリ内のデータIDを添えてください。</p>
+        <a href="mailto:sato.hikaru.dev+dietapp@gmail.com">sato.hikaru.dev+dietapp@gmail.com</a>
+        <nav aria-label="関連ページ">
           <a href="./privacy/">プライバシーポリシー</a>
           <a href="./terms/">利用規約</a>
           <a href="./calorie-notes/">カロリー推定に関する注意</a>
+          <a href="#top">ページ上部へ ↑</a>
         </nav>
-        <p class="support-note">
-          お問い合わせ、またはデータ削除依頼は
-          <a href="mailto:sato.hikaru.dev+dietapp@gmail.com">sato.hikaru.dev+dietapp@gmail.com</a>
-          までご連絡ください。削除依頼の場合は、可能な範囲でアプリ内でコピーしたデータIDを添えてください。
-        </p>
-      </section>
-    </main>
+      </div>
+    </footer>
   </body>
 </html>

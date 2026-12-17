@@ -5,7 +5,7 @@
   --muted: #667062;
   --border: rgba(24, 32, 24, 0.1);
   --primary: #58bf63;
-  --primary-dark: #278836;
+  --primary-dark: #167649;
   --shadow: 0 24px 70px rgba(31, 55, 30, 0.12);
   --radius: 24px;
   --max-width: 920px;
@@ -28,6 +28,7 @@ body {
 
 a {
   color: var(--primary-dark);
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 
@@ -39,39 +40,6 @@ a:hover {
   width: min(calc(100% - 32px), var(--max-width));
   margin: 0 auto;
   padding: 48px 0 72px;
-}
-
-.hero {
-  padding: 48px 0 28px;
-}
-
-.hero-brand {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-.app-icon {
-  flex: 0 0 auto;
-  width: 104px;
-  height: 104px;
-  border-radius: 23px;
-  box-shadow: 0 18px 42px rgba(31, 55, 30, 0.16);
-}
-
-.hero-copy {
-  min-width: 0;
-}
-
-.eyebrow {
-  display: inline-flex;
-  margin: 0 0 14px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(88, 191, 99, 0.12);
-  color: var(--primary-dark);
-  font-size: 13px;
-  font-weight: 800;
 }
 
 h1 {
@@ -151,11 +119,6 @@ li + li {
   color: var(--primary-dark);
 }
 
-.support-note {
-  margin: 24px 0 0;
-  font-size: 14px;
-}
-
 .contact-panel {
   display: grid;
   gap: 10px;
@@ -202,17 +165,6 @@ li + li {
     padding-top: 28px;
   }
 
-  .hero-brand {
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .app-icon {
-    width: 76px;
-    height: 76px;
-    border-radius: 17px;
-  }
-
   h1 {
     font-size: 36px;
   }
@@ -220,4 +172,13 @@ li + li {
   .document h1 {
     font-size: 32px;
   }
+}
+
+.document {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .document { padding: 20px; }
+  .document h1 { font-size: 26px; line-height: 1.4; }
 }
