@@ -1,0 +1,236 @@
+:root {
+  --ink: #12233f;
+  --text: #465973;
+  --blue: #105aca;
+  --paper: #fff;
+  --line: #dde5ef;
+  --sky: #9edcff;
+  --scene: url("day.png");
+  --glass: #ffffffc9;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --ink: #f5f8ff;
+  --text: #bbc7df;
+  --blue: #94cdff;
+  --paper: #10192d;
+  --line: #30405b;
+  --sky: #1a254b;
+  --scene: url("night.png");
+  --glass: #1c284acc;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(86%, 1120px); margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.symbols { position: absolute; width: 0; height: 0; }
+.down { transform: rotate(90deg); }
+.up { transform: rotate(-90deg); }
+header, footer, nav, .brand, nav a, .role, .actions, .actions a, h2,
+h3 a, .support, .links a, footer a { display: flex; align-items: center; }
+header, footer, h3 a { justify-content: space-between; }
+header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 80px;
+}
+.brand { gap: 10px; font-weight: 750; font-size: 21px; letter-spacing: -.03em; }
+.brand img { image-rendering: pixelated; }
+nav { gap: 32px; font-size: 15px; font-weight: 650; }
+nav a, footer a, .support { min-height: 44px; }
+#theme {
+  color: inherit;
+  font-size: 18px;
+  background: var(--glass);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+#theme svg { vertical-align: middle; }
+.sun, [data-theme="night"] .moon { display: none; }
+[data-theme="night"] .sun { display: inline; }
+
+/* The horizon sits at two thirds of the illustration's height. */
+.hero {
+  position: relative;
+  height: max(clamp(520px, 39vw, 640px), 26.48vw);
+  background: var(--sky);
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--scene) center bottom / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hero .wrap { padding-top: clamp(112px, 8.6vw, 148px); }
+.role { gap: 10px; color: var(--blue); font: bold 16px/1.4 ui-monospace, Menlo, monospace; }
+.role svg { width: 24px; height: 24px; stroke-width: 2.4; }
+h1 { margin: 10px 0 16px -.03em; font-size: clamp(58px, 6.35vw, 104px); line-height: 1; letter-spacing: -.035em; word-spacing: .015em; font-weight: 800; }
+h1 span { color: var(--blue); }
+.intro { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.85; font-weight: 500; }
+.actions { gap: 12px; margin-top: 24px; }
+.actions a {
+  gap: 13px;
+  background: var(--paper);
+  padding: 0 22px;
+  height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 2px 5px #10274810;
+}
+.actions .primary { background: var(--ink); color: var(--paper); }
+.section { padding-top: 52px; }
+h2 { gap: 14px; margin-bottom: 24px; font-size: 36px; letter-spacing: -.03em; }
+.pixel { width: 28px; height: 28px; stroke: none; color: var(--blue); shape-rendering: crispEdges; }
+.apps, .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 4px 12px #12233f06;
+  padding: 0 24px 10px;
+}
+.meal { --panel: #d6f6e1; --star: #68d698; }
+.camera { --panel: #e8e1ff; --star: #b6a0ff; }
+.race { --panel: #ffebc7; --star: #ffaf55; }
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 172px;
+  background: var(--panel);
+  border-radius: 21px 21px 0 0;
+  margin: -1px -25px 0;
+}
+[data-theme="night"] .art { background: color-mix(in srgb, var(--star) 24%, var(--paper)); }
+.art img {
+  border-radius: 23%;
+  box-shadow: 0 10px 18px -4px #14355830, 0 2px 4px #14355812;
+}
+.camera img { object-fit: contain; background: #fdfaff; padding: 10px; }
+.art::before, .art::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--star);
+  clip-path: polygon(40% 0,60% 0,60% 28%,72% 28%,72% 40%,100% 40%,100% 60%,72% 60%,72% 72%,60% 72%,60% 100%,40% 100%,40% 72%,28% 72%,28% 60%,0 60%,0 40%,28% 40%,28% 28%,40% 28%);
+}
+.art::before { margin: 44px 34px 0 0; }
+.art::after { margin: 0 0 50px 34px; transform: scale(.72); }
+h3 { margin: 22px 0 10px; font-size: 21px; letter-spacing: -.025em; }
+h3 svg { width: 20px; flex-shrink: 0; }
+h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+article p { color: var(--text); font-size: 15px; line-height: 1.8; margin-bottom: 10px; }
+.support { position: relative; align-self: flex-start; margin-top: auto; color: var(--text); font-size: 13px; font-weight: 600; gap: 6px; }
+.links a { gap: 12px; font-size: 19px; font-weight: 700; padding-block: 22px; border-block: 1px solid var(--line); }
+.links small { font-size: 13px; color: var(--text); font-weight: 500; }
+.links svg:last-child { width: 16px; margin-left: auto; }
+.links a:first-child svg:first-child { color: var(--blue); }
+footer { padding-block: 44px; color: var(--text); }
+footer a { gap: 8px; font-size: 13px; }
+
+@media (hover: hover) {
+  nav a:hover, #theme:hover, .links a:hover, .support:hover, footer a:hover, h3 a:hover { color: var(--blue); }
+  .actions a:hover { transform: translateY(-3px); box-shadow: 0 5px 12px #10274824; }
+  article:has(h3 a:hover) img { transform: translateY(-4px) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .art img, .actions a { transition: transform .2s, box-shadow .2s; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero::before {
+    height: min(100%, 42vw + 70px);
+    top: auto;
+    background-position: 54% bottom;
+    mask-image: linear-gradient(transparent, black 14%);
+  }
+}
+@media (max-width: 1100px) {
+  .wrap { width: 90%; }
+  .apps, .links { gap: 16px; }
+  article { padding-inline: 16px; }
+  .art { margin-inline: -17px; }
+  h3 { font-size: 18px; }
+  .links a { gap: 8px; }
+}
+@media (max-width: 920px) {
+  .apps, .links { grid-template-columns: 1fr; }
+  article { display: grid; grid-template-columns: 29% 1fr; padding: 0; column-gap: 24px; }
+  .art { grid-row: span 3; height: auto; margin: -1px; border-radius: 22px 0 0 22px; }
+  .art::before, .art::after { display: none; }
+  article p, h3 { margin-right: 20px; }
+  article p { margin-bottom: 0; font-size: 14px; }
+  .support { justify-self: start; margin-bottom: 4px; }
+  .links { gap: 0; }
+  .links a + a { border-top: 0; }
+}
+@media (max-width: 760px) {
+  header { height: 64px; }
+  .brand { font-size: 17px; gap: 7px; }
+  .brand img { width: 32px; height: auto; }
+  nav { gap: 18px; font-size: 14px; }
+  #theme { width: 36px; height: 36px; font-size: 16px; }
+  .hero { height: auto; padding-bottom: clamp(238px, 56vw, 340px); }
+  .hero::before {
+    background-size: auto 100%;
+    height: clamp(258px, 60vw, 360px);
+    top: auto;
+    background-position: 73% bottom;
+    mask-image: linear-gradient(transparent, black 15%);
+  }
+  .hero .wrap { padding-top: 96px; text-align: center; }
+  .role, .actions { justify-content: center; }
+  .role { font-size: 14px; }
+  h1 { margin-block: 8px 14px; font-size: clamp(42px, 13.6vw, 76px); }
+  .intro { font-size: clamp(13px, 3.75vw, 16px); }
+  .actions { margin-top: 20px; }
+  .actions a { height: 44px; padding-inline: 16px; gap: 8px; font-size: 13px; }
+  .section { padding-top: 34px; }
+  h2 { font-size: 29px; gap: 10px; margin-bottom: 18px; }
+  .pixel { width: 24px; height: 24px; }
+  footer { padding-block: 24px; }
+}
+@media (max-width: 540px) {
+  article { display: flex; padding-inline: 20px; }
+  .art { height: 142px; margin-inline: -21px; border-radius: 21px 21px 0 0; }
+  .art::before, .art::after { display: block; }
+  .art img { width: 84px; height: 84px; }
+  h3, article p { margin-right: 0; }
+  h3 { margin-top: 18px; font-size: 20px; }
+  .support { margin-block: 4px 6px; }
+}
+@media (max-width: 370px) {
+  nav { gap: 12px; font-size: 13px; }
+  .brand { font-size: 15px; }
+  .intro { font-size: 13px; }
+  .actions a { padding-inline: 12px; }
+}
